@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHEFRA — Bespoke Digital Studio</title>
+    <style>
+        /* --- CORE VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #070709;
+            --bg-card: rgba(255, 255, 255, 0.02);
+            --bg-card-hover: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            
+            --accent-gold: #d4af37;
+            --accent-gold-glow: rgba(212, 175, 55, 0.25);
+            --accent-gold-dark: #8c711f;
+            
+            --text-main: #f4f4f5;
+            --text-muted: #8e8e93;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- ATMOSPHERIC LIGHTING --- */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(7, 7, 9, 0.75);
+            border-bottom: 1px solid var(--border-glass);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-social {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-social:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px var(--accent-gold-glow);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            padding: 6px 18px;
+            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 24px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            max-width: 950px;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 620px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.6;
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 44px;
+            border-radius: 35px;
+            background: var(--text-main);
+            color: var(--bg-dark);
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: var(--accent-gold);
+            box-shadow: 0 0 35px var(--accent-gold-glow);
+        }
+
+        /* --- PORTFOLIO SHOWCASE SECTION --- */
+        .showcase {
+            position: relative;
+            padding: 120px 8%;
+            z-index: 1;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Showcase Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        /* Base Card Styling */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-preview {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-preview::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 30%, var(--bg-dark) 100%);
+            opacity: 0.85;
+        }
+
+        .card-content {
+            padding: 28px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-weight: 300;
+            margin-bottom: 24px;
+        }
+
+        /* --- FEATURED: BIRTHDAY WEBSITES (AVAILABLE NOW) --- */
+        .card.available {
+            border-color: var(--border-glow);
+            background: rgba(212, 175, 55, 0.03);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.05);
+            grid-column: span 1;
+        }
+
+        @media (min-width: 1024px) {
+            .card.available {
+                grid-column: span 2;
+                display: grid;
+                grid-template-columns: 1.2fr 1fr;
+            }
+            .card.available .card-preview {
+                height: 100%;
+                min-height: 320px;
+            }
+            .card.available .card-preview::after {
+                background: linear-gradient(90deg, transparent 50%, var(--bg-dark) 100%);
+            }
+        }
+
+        .card.available:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 40px var(--accent-gold-glow);
+        }
+
+        .badge-available {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 6px 14px;
+            background: rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--accent-gold);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-gold);
+            z-index: 2;
+        }
+
+        .btn-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 25px;
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .btn-card:hover {
+            background: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- COMING SOON CARDS --- */
+        .card.coming-soon {
+            opacity: 0.75;
+            filter: grayscale(20%);
+        }
+
+        .card.coming-soon:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.2);
+            background: var(--bg-card-hover);
+        }
+
+        .badge-disabled {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 6px 14px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            z-index: 2;
+        }
+
+        .btn-card-disabled {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: not-allowed;
+            width: fit-content;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            position: relative;
+            border-top: 1px solid var(--border-glass);
+            padding: 80px 8% 40px 8%;
+            background: rgba(4, 4, 6, 0.95);
+            z-index: 1;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.6rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            max-width: 340px;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .instagram-link:hover {
+            border-color: var(--accent-gold);
+            background: var(--accent-gold-glow);
+            transform: translateY(-2px);
+        }
+
+        .instagram-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 30px;
+            font-weight: 300;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            nav { padding: 16px 5%; }
+            .hero h1 { font-size: 2.8rem; }
+            .showcase { padding: 80px 5%; }
+            .footer-container { flex-direction: column; text-align: center; }
+            .footer-brand p { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <nav>
+        <a href="#" class="logo">Shefra<span>.</span></a>
+        <a href="https://instagram.com/shefra.eg" target="_blank" rel="noopener noreferrer" class="nav-social">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            @shefra.eg
+        </a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">Curated Web Experiences</div>
+        <h1>High-End Digital Designs For Brands & Milestones</h1>
+        <p>Shefra creates bespoke, luxury website templates and custom web designs crafted to leave an unforgettable impression.</p>
+        <button class="btn-primary" onclick="scrollToShowcase()">
+            Explore Collection
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+        </button>
+    </section>
+
+    <section class="showcase" id="showcase">
+        <div class="section-header">
+            <h2>Design Showcase</h2>
+            <p>Explore our exclusive collection of ready-made designs and upcoming concepts.</p>
+        </div>
+
+        <div class="grid">
+            
+            <div class="card available">
+                <div class="card-preview" style="background-image: url('https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80');">
+                    <div class="badge-available">Available Now</div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-category">Personal Celebrations</div>
+                        <h3 class="card-title">Bespoke Birthday Websites</h3>
+                        <p class="card-description">Interactive, cinematic birthday invitation sites featuring digital RSVPs, photo galleries, countdown timers, and personalized event schedules.</p>
+                    </div>
+                    <a href="https://ig.me/m/shefra.eg" target="_blank" rel="noopener noreferrer" class="btn-card">
+                        Message Us
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card coming-soon">
+                <div class="card-preview" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-disabled">Coming Soon</div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-category">Hospitality</div>
+                        <h3 class="card-title">Fine Dining & Restaurants</h3>
+                        <p class="card-description">Immersive dark-mode concepts tailored for high-end dining, featuring online reservations and elegant digital menus.</p>
+                    </div>
+                    <button class="btn-card-disabled" disabled>Coming Soon</button>
+                </div>
+            </div>
+
+            <div class="card coming-soon">
+                <div class="card-preview" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-disabled">Coming Soon</div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-category">E-Commerce</div>
+                        <h3 class="card-title">Fashion & Apparel Stores</h3>
+                        <p class="card-description">Minimalist, editorial storefront designs with sleek micro-interactions built for modern apparel brands.</p>
+                    </div>
+                    <button class="btn-card-disabled" disabled>Coming Soon</button>
+                </div>
+            </div>
+
+            <div class="card coming-soon">
+                <div class="card-preview" style="background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-disabled">Coming Soon</div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-category">Hospitality</div>
+                        <h3 class="card-title">Specialty Cafés</h3>
+                        <p class="card-description">Warm, atmospheric designs built to showcase artisan menus, coffee subscriptions, and location guides.</p>
+                    </div>
+                    <button class="btn-card-disabled" disabled>Coming Soon</button>
+                </div>
+            </div>
+
+            <div class="card coming-soon">
+                <div class="card-preview" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-disabled">Coming Soon</div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-category">Weddings & Celebrations</div>
+                        <h3 class="card-title">Luxury Wedding Sites</h3>
+                        <p class="card-description">Sophisticated matrimonial portals equipped with RSVP management, venue directions, and story galleries.</p>
+                    </div>
+                    <button class="btn-card-disabled" disabled>Coming Soon</button>
+                </div>
+            </div>
+
+            <div class="card coming-soon">
+                <div class="card-preview" style="background-image: url('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-disabled">Coming Soon</div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-category">Events</div>
+                        <h3 class="card-title">Galas & Special Events</h3>
+                        <p class="card-description">Premium landing experiences crafted for product launches, VIP galas, and private corporate events.</p>
+                    </div>
+                    <button class="btn-card-disabled" disabled>Coming Soon</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3 class="logo">Shefra<span>.</span></h3>
+                <p>Designing modern, dark-themed digital experiences for exclusive brands and special life occasions.</p>
+            </div>
+            <div>
+                <a href="https://instagram.com/shefra.eg" target="_blank" rel="noopener noreferrer" class="instagram-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    Follow @shefra.eg
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SHEFRA Studio. All rights reserved. Premium Digital Designs.
+        </div>
+    </footer>
+
+    <script>
+        function scrollToShowcase() {
+            const showcaseElement = document.getElementById('showcase');
+            if (showcaseElement) {
+                showcaseElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
